@@ -1,0 +1,269 @@
+Title: Spambase Database
+
+1. Title: Spam E-mail Detection (Spambase)
+
+2. Sources
+   Creators: Mark Hopkins, Erik Reeber, George Forman, Jaap Suermondt
+   Hewlett-Packard Labs, 1999.
+   Donor/Repository: UCI Machine Learning Repository
+
+3. Problem statement
+   Problem statement: We want to build a machine learning model that can
+   detect spam e-mail. Given the word frequencies, character frequencies and
+   capital-letter statistics extracted from an e-mail, the model must
+   predict the binary label is_spam (1 = spam, 0 = not spam). This is a
+   supervised binary classification problem.
+
+4. Relevant Information
+   This data set is the well-known Spambase collection (UCI Machine Learning
+   Repository), created in 1999 by Mark Hopkins, Erik Reeber, George Forman
+   and Jaap Suermondt at Hewlett-Packard Labs. Spam e-mails came from
+   postmasters and individuals who had filed spam; non-spam e-mails came
+   from work and personal e-mails. Because of this, words such as "george",
+   "hp", "hpl", "650" or "edu" are indicators of NON-spam for this
+   particular data set (the mailbox owner). Remember: these are domain-
+   specific biases a real-world filter would need to be re-trained for.
+   Note that all word_freq_* and char_freq_* values are PERCENTAGES (0-100),
+   not raw counts. The 48 words and 6 characters were chosen from the corpus
+   as the ones most useful for telling spam from non-spam. The label is_spam
+   is the only column that must NOT be used as an input to the model.
+
+5. Number of Instances: 4601
+
+6. Number of Attributes: 58 (57 continuous input attributes + 1 nominal class attribute)
+
+7. Attribute Information:
+    1. word_freq_make
+       Percentage of words in the e-mail that match the word "make", i.e.
+       100 x (number of times "make" appears) / (total number of words in
+       the e-mail).
+    2. word_freq_address
+       Percentage of words in the e-mail that match the word "address", i.e.
+       100 x (number of times "address" appears) / (total number of words in
+       the e-mail).
+    3. word_freq_all
+       Percentage of words in the e-mail that match the word "all", i.e. 100
+       x (number of times "all" appears) / (total number of words in the
+       e-mail).
+    4. word_freq_3d
+       Percentage of words in the e-mail that match the word "3d", i.e. 100
+       x (number of times "3d" appears) / (total number of words in the
+       e-mail).
+    5. word_freq_our
+       Percentage of words in the e-mail that match the word "our", i.e. 100
+       x (number of times "our" appears) / (total number of words in the
+       e-mail).
+    6. word_freq_over
+       Percentage of words in the e-mail that match the word "over", i.e.
+       100 x (number of times "over" appears) / (total number of words in
+       the e-mail).
+    7. word_freq_remove
+       Percentage of words in the e-mail that match the word "remove", i.e.
+       100 x (number of times "remove" appears) / (total number of words in
+       the e-mail).
+    8. word_freq_internet
+       Percentage of words in the e-mail that match the word "internet",
+       i.e. 100 x (number of times "internet" appears) / (total number of
+       words in the e-mail).
+    9. word_freq_order
+       Percentage of words in the e-mail that match the word "order", i.e.
+       100 x (number of times "order" appears) / (total number of words in
+       the e-mail).
+   10. word_freq_mail
+       Percentage of words in the e-mail that match the word "mail", i.e.
+       100 x (number of times "mail" appears) / (total number of words in
+       the e-mail).
+   11. word_freq_receive
+       Percentage of words in the e-mail that match the word "receive", i.e.
+       100 x (number of times "receive" appears) / (total number of words in
+       the e-mail).
+   12. word_freq_will
+       Percentage of words in the e-mail that match the word "will", i.e.
+       100 x (number of times "will" appears) / (total number of words in
+       the e-mail).
+   13. word_freq_people
+       Percentage of words in the e-mail that match the word "people", i.e.
+       100 x (number of times "people" appears) / (total number of words in
+       the e-mail).
+   14. word_freq_report
+       Percentage of words in the e-mail that match the word "report", i.e.
+       100 x (number of times "report" appears) / (total number of words in
+       the e-mail).
+   15. word_freq_addresses
+       Percentage of words in the e-mail that match the word "addresses",
+       i.e. 100 x (number of times "addresses" appears) / (total number of
+       words in the e-mail).
+   16. word_freq_free
+       Percentage of words in the e-mail that match the word "free", i.e.
+       100 x (number of times "free" appears) / (total number of words in
+       the e-mail).
+   17. word_freq_business
+       Percentage of words in the e-mail that match the word "business",
+       i.e. 100 x (number of times "business" appears) / (total number of
+       words in the e-mail).
+   18. word_freq_email
+       Percentage of words in the e-mail that match the word "email", i.e.
+       100 x (number of times "email" appears) / (total number of words in
+       the e-mail).
+   19. word_freq_you
+       Percentage of words in the e-mail that match the word "you", i.e. 100
+       x (number of times "you" appears) / (total number of words in the
+       e-mail).
+   20. word_freq_credit
+       Percentage of words in the e-mail that match the word "credit", i.e.
+       100 x (number of times "credit" appears) / (total number of words in
+       the e-mail).
+   21. word_freq_your
+       Percentage of words in the e-mail that match the word "your", i.e.
+       100 x (number of times "your" appears) / (total number of words in
+       the e-mail).
+   22. word_freq_font
+       Percentage of words in the e-mail that match the word "font", i.e.
+       100 x (number of times "font" appears) / (total number of words in
+       the e-mail).
+   23. word_freq_000
+       Percentage of words in the e-mail that match the word "000", i.e. 100
+       x (number of times "000" appears) / (total number of words in the
+       e-mail).
+   24. word_freq_money
+       Percentage of words in the e-mail that match the word "money", i.e.
+       100 x (number of times "money" appears) / (total number of words in
+       the e-mail).
+   25. word_freq_hp
+       Percentage of words in the e-mail that match the word "hp", i.e. 100
+       x (number of times "hp" appears) / (total number of words in the
+       e-mail).
+   26. word_freq_hpl
+       Percentage of words in the e-mail that match the word "hpl", i.e. 100
+       x (number of times "hpl" appears) / (total number of words in the
+       e-mail).
+   27. word_freq_george
+       Percentage of words in the e-mail that match the word "george", i.e.
+       100 x (number of times "george" appears) / (total number of words in
+       the e-mail).
+   28. word_freq_650
+       Percentage of words in the e-mail that match the word "650", i.e. 100
+       x (number of times "650" appears) / (total number of words in the
+       e-mail).
+   29. word_freq_lab
+       Percentage of words in the e-mail that match the word "lab", i.e. 100
+       x (number of times "lab" appears) / (total number of words in the
+       e-mail).
+   30. word_freq_labs
+       Percentage of words in the e-mail that match the word "labs", i.e.
+       100 x (number of times "labs" appears) / (total number of words in
+       the e-mail).
+   31. word_freq_telnet
+       Percentage of words in the e-mail that match the word "telnet", i.e.
+       100 x (number of times "telnet" appears) / (total number of words in
+       the e-mail).
+   32. word_freq_857
+       Percentage of words in the e-mail that match the word "857", i.e. 100
+       x (number of times "857" appears) / (total number of words in the
+       e-mail).
+   33. word_freq_data
+       Percentage of words in the e-mail that match the word "data", i.e.
+       100 x (number of times "data" appears) / (total number of words in
+       the e-mail).
+   34. word_freq_415
+       Percentage of words in the e-mail that match the word "415", i.e. 100
+       x (number of times "415" appears) / (total number of words in the
+       e-mail).
+   35. word_freq_85
+       Percentage of words in the e-mail that match the word "85", i.e. 100
+       x (number of times "85" appears) / (total number of words in the
+       e-mail).
+   36. word_freq_technology
+       Percentage of words in the e-mail that match the word "technology",
+       i.e. 100 x (number of times "technology" appears) / (total number of
+       words in the e-mail).
+   37. word_freq_1999
+       Percentage of words in the e-mail that match the word "1999", i.e.
+       100 x (number of times "1999" appears) / (total number of words in
+       the e-mail).
+   38. word_freq_parts
+       Percentage of words in the e-mail that match the word "parts", i.e.
+       100 x (number of times "parts" appears) / (total number of words in
+       the e-mail).
+   39. word_freq_pm
+       Percentage of words in the e-mail that match the word "pm", i.e. 100
+       x (number of times "pm" appears) / (total number of words in the
+       e-mail).
+   40. word_freq_direct
+       Percentage of words in the e-mail that match the word "direct", i.e.
+       100 x (number of times "direct" appears) / (total number of words in
+       the e-mail).
+   41. word_freq_cs
+       Percentage of words in the e-mail that match the word "cs", i.e. 100
+       x (number of times "cs" appears) / (total number of words in the
+       e-mail).
+   42. word_freq_meeting
+       Percentage of words in the e-mail that match the word "meeting", i.e.
+       100 x (number of times "meeting" appears) / (total number of words in
+       the e-mail).
+   43. word_freq_original
+       Percentage of words in the e-mail that match the word "original",
+       i.e. 100 x (number of times "original" appears) / (total number of
+       words in the e-mail).
+   44. word_freq_project
+       Percentage of words in the e-mail that match the word "project", i.e.
+       100 x (number of times "project" appears) / (total number of words in
+       the e-mail).
+   45. word_freq_re
+       Percentage of words in the e-mail that match the word "re", i.e. 100
+       x (number of times "re" appears) / (total number of words in the
+       e-mail).
+   46. word_freq_edu
+       Percentage of words in the e-mail that match the word "edu", i.e. 100
+       x (number of times "edu" appears) / (total number of words in the
+       e-mail).
+   47. word_freq_table
+       Percentage of words in the e-mail that match the word "table", i.e.
+       100 x (number of times "table" appears) / (total number of words in
+       the e-mail).
+   48. word_freq_conference
+       Percentage of words in the e-mail that match the word "conference",
+       i.e. 100 x (number of times "conference" appears) / (total number of
+       words in the e-mail).
+   49. char_freq_;
+       Percentage of characters in the e-mail that are the semicolon ;, i.e.
+       100 x (number of occurrences of ";") / (total number of characters in
+       the e-mail).
+   50. char_freq_(
+       Percentage of characters in the e-mail that are the opening
+       parenthesis (, i.e. 100 x (number of occurrences of "(") / (total
+       number of characters in the e-mail).
+   51. char_freq_[
+       Percentage of characters in the e-mail that are the opening square
+       bracket [, i.e. 100 x (number of occurrences of "[") / (total number
+       of characters in the e-mail).
+   52. char_freq_!
+       Percentage of characters in the e-mail that are the exclamation mark
+       !, i.e. 100 x (number of occurrences of "!") / (total number of
+       characters in the e-mail).
+   53. char_freq_$
+       Percentage of characters in the e-mail that are the dollar sign $,
+       i.e. 100 x (number of occurrences of "$") / (total number of
+       characters in the e-mail).
+   54. char_freq_#
+       Percentage of characters in the e-mail that are the hash sign #, i.e.
+       100 x (number of occurrences of "#") / (total number of characters in
+       the e-mail).
+   55. capital_run_length_average
+       Average length of uninterrupted sequences of capital letters (e.g.
+       "FREE" has length 4). Spam often shouts in capitals, so this is a
+       strong signal.
+   56. capital_run_length_longest
+       Length of the longest uninterrupted sequence of capital letters in
+       the e-mail.
+   57. capital_run_length_total
+       Total number of capital letters in the e-mail (sum of the lengths of
+       all uninterrupted capital-letter sequences).
+   58. is_spam
+       TARGET / class label. Denotes whether the e-mail was considered spam
+       (1) or not (0), i.e. unsolicited commercial e-mail.
+
+8. Missing Attribute Values: None
+
+9. Class Distribution:
+   Spam (1): 1813 (39.4%)   Not spam (0): 2788 (60.6%)

@@ -1,0 +1,417 @@
+Spambase Database
+============================================================
+
+SUMMARY
+Problem statement: We want to build a machine learning model that can detect
+spam e-mail. Given the word frequencies, character frequencies and capital-
+letter statistics extracted from an e-mail, the model must predict the binary
+label is_spam (1 = spam, 0 = not spam). This is a supervised binary
+classification problem.
+
+ORIGIN
+This data set is the well-known Spambase collection (UCI Machine Learning
+Repository), created in 1999 by Mark Hopkins, Erik Reeber, George Forman and
+Jaap Suermondt at Hewlett-Packard Labs. Spam e-mails came from postmasters and
+individuals who had filed spam; non-spam e-mails came from work and personal
+e-mails. Because of this, words such as "george", "hp", "hpl", "650" or "edu"
+are indicators of NON-spam for this particular data set (the mailbox owner).
+Remember: these are domain-specific biases a real-world filter would need to
+be re-trained for.
+
+DATA SET STATISTICS
+Number of instances (e-mails) = 4601
+   Spam (is_spam = 1)     : 1813  (39.4%)
+   Not spam (is_spam = 0) : 2788  (60.6%)
+   Duplicate rows         : 391
+Number of attributes = 58 (57 input features + 1 target)
+   48 word_freq_*  |  6 char_freq_*  |  3 capital_run_length_*  |  1 is_spam
+Missing values = 0
+
+NOTE
+Note that all word_freq_* and char_freq_* values are PERCENTAGES (0-100), not
+raw counts. The 48 words and 6 characters were chosen from the corpus as the
+ones most useful for telling spam from non-spam. The label is_spam is the only
+column that must NOT be used as an input to the model.
+
+ATTRIBUTE INFORMATION
+Name / Data Type / Measurement / Description
+------------------------------------------------------------
+ 1. word_freq_make
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "make", i.e. 100 x
+     (number of times "make" appears) / (total number of words in the e-mail).
+     Range 0 to 4.54; mean in spam 0.152 vs non-spam 0.073.
+
+ 2. word_freq_address
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "address", i.e. 100
+     x (number of times "address" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 14.28; mean in spam 0.165 vs non-spam 0.244.
+
+ 3. word_freq_all
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "all", i.e. 100 x
+     (number of times "all" appears) / (total number of words in the e-mail).
+     Range 0 to 5.1; mean in spam 0.404 vs non-spam 0.201.
+
+ 4. word_freq_3d
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "3d", i.e. 100 x
+     (number of times "3d" appears) / (total number of words in the e-mail).
+     Range 0 to 42.81; mean in spam 0.165 vs non-spam 0.001.
+
+ 5. word_freq_our
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "our", i.e. 100 x
+     (number of times "our" appears) / (total number of words in the e-mail).
+     Range 0 to 10; mean in spam 0.514 vs non-spam 0.181.
+
+ 6. word_freq_over
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "over", i.e. 100 x
+     (number of times "over" appears) / (total number of words in the e-mail).
+     Range 0 to 5.88; mean in spam 0.175 vs non-spam 0.045.
+
+ 7. word_freq_remove
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "remove", i.e. 100
+     x (number of times "remove" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 7.27; mean in spam 0.275 vs non-spam 0.009.
+
+ 8. word_freq_internet
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "internet", i.e.
+     100 x (number of times "internet" appears) / (total number of words in
+     the e-mail).
+     Range 0 to 11.11; mean in spam 0.208 vs non-spam 0.038.
+
+ 9. word_freq_order
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "order", i.e. 100 x
+     (number of times "order" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 5.26; mean in spam 0.170 vs non-spam 0.038.
+
+10. word_freq_mail
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "mail", i.e. 100 x
+     (number of times "mail" appears) / (total number of words in the e-mail).
+     Range 0 to 18.18; mean in spam 0.351 vs non-spam 0.167.
+
+11. word_freq_receive
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "receive", i.e. 100
+     x (number of times "receive" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 2.61; mean in spam 0.118 vs non-spam 0.022.
+
+12. word_freq_will
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "will", i.e. 100 x
+     (number of times "will" appears) / (total number of words in the e-mail).
+     Range 0 to 9.67; mean in spam 0.550 vs non-spam 0.536.
+
+13. word_freq_people
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "people", i.e. 100
+     x (number of times "people" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 5.55; mean in spam 0.144 vs non-spam 0.062.
+
+14. word_freq_report
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "report", i.e. 100
+     x (number of times "report" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 10; mean in spam 0.084 vs non-spam 0.042.
+
+15. word_freq_addresses
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "addresses", i.e.
+     100 x (number of times "addresses" appears) / (total number of words in
+     the e-mail).
+     Range 0 to 4.41; mean in spam 0.112 vs non-spam 0.008.
+
+16. word_freq_free
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "free", i.e. 100 x
+     (number of times "free" appears) / (total number of words in the e-mail).
+     Range 0 to 20; mean in spam 0.518 vs non-spam 0.074.
+
+17. word_freq_business
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "business", i.e.
+     100 x (number of times "business" appears) / (total number of words in
+     the e-mail).
+     Range 0 to 7.14; mean in spam 0.288 vs non-spam 0.048.
+
+18. word_freq_email
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "email", i.e. 100 x
+     (number of times "email" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 9.09; mean in spam 0.319 vs non-spam 0.097.
+
+19. word_freq_you
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "you", i.e. 100 x
+     (number of times "you" appears) / (total number of words in the e-mail).
+     Range 0 to 18.75; mean in spam 2.265 vs non-spam 1.270.
+
+20. word_freq_credit
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "credit", i.e. 100
+     x (number of times "credit" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 18.18; mean in spam 0.206 vs non-spam 0.008.
+
+21. word_freq_your
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "your", i.e. 100 x
+     (number of times "your" appears) / (total number of words in the e-mail).
+     Range 0 to 11.11; mean in spam 1.380 vs non-spam 0.439.
+
+22. word_freq_font
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "font", i.e. 100 x
+     (number of times "font" appears) / (total number of words in the e-mail).
+     Range 0 to 17.1; mean in spam 0.238 vs non-spam 0.045.
+
+23. word_freq_000
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "000", i.e. 100 x
+     (number of times "000" appears) / (total number of words in the e-mail).
+     Range 0 to 5.45; mean in spam 0.247 vs non-spam 0.007.
+
+24. word_freq_money
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "money", i.e. 100 x
+     (number of times "money" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 12.5; mean in spam 0.213 vs non-spam 0.017.
+
+25. word_freq_hp
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "hp", i.e. 100 x
+     (number of times "hp" appears) / (total number of words in the e-mail).
+     Range 0 to 20.83; mean in spam 0.017 vs non-spam 0.895.
+
+26. word_freq_hpl
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "hpl", i.e. 100 x
+     (number of times "hpl" appears) / (total number of words in the e-mail).
+     Range 0 to 16.66; mean in spam 0.009 vs non-spam 0.432.
+
+27. word_freq_george
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "george", i.e. 100
+     x (number of times "george" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 33.33; mean in spam 0.002 vs non-spam 1.265.
+
+28. word_freq_650
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "650", i.e. 100 x
+     (number of times "650" appears) / (total number of words in the e-mail).
+     Range 0 to 9.09; mean in spam 0.019 vs non-spam 0.194.
+
+29. word_freq_lab
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "lab", i.e. 100 x
+     (number of times "lab" appears) / (total number of words in the e-mail).
+     Range 0 to 14.28; mean in spam 0.001 vs non-spam 0.163.
+
+30. word_freq_labs
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "labs", i.e. 100 x
+     (number of times "labs" appears) / (total number of words in the e-mail).
+     Range 0 to 5.88; mean in spam 0.006 vs non-spam 0.166.
+
+31. word_freq_telnet
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "telnet", i.e. 100
+     x (number of times "telnet" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 12.5; mean in spam 0.001 vs non-spam 0.106.
+
+32. word_freq_857
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "857", i.e. 100 x
+     (number of times "857" appears) / (total number of words in the e-mail).
+     Range 0 to 4.76; mean in spam 0.001 vs non-spam 0.077.
+
+33. word_freq_data
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "data", i.e. 100 x
+     (number of times "data" appears) / (total number of words in the e-mail).
+     Range 0 to 18.18; mean in spam 0.015 vs non-spam 0.151.
+
+34. word_freq_415
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "415", i.e. 100 x
+     (number of times "415" appears) / (total number of words in the e-mail).
+     Range 0 to 4.76; mean in spam 0.002 vs non-spam 0.078.
+
+35. word_freq_85
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "85", i.e. 100 x
+     (number of times "85" appears) / (total number of words in the e-mail).
+     Range 0 to 20; mean in spam 0.007 vs non-spam 0.169.
+
+36. word_freq_technology
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "technology", i.e.
+     100 x (number of times "technology" appears) / (total number of words in
+     the e-mail).
+     Range 0 to 7.69; mean in spam 0.030 vs non-spam 0.142.
+
+37. word_freq_1999
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "1999", i.e. 100 x
+     (number of times "1999" appears) / (total number of words in the e-mail).
+     Range 0 to 6.89; mean in spam 0.043 vs non-spam 0.198.
+
+38. word_freq_parts
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "parts", i.e. 100 x
+     (number of times "parts" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 8.33; mean in spam 0.005 vs non-spam 0.019.
+
+39. word_freq_pm
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "pm", i.e. 100 x
+     (number of times "pm" appears) / (total number of words in the e-mail).
+     Range 0 to 11.11; mean in spam 0.012 vs non-spam 0.122.
+
+40. word_freq_direct
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "direct", i.e. 100
+     x (number of times "direct" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 4.76; mean in spam 0.037 vs non-spam 0.083.
+
+41. word_freq_cs
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "cs", i.e. 100 x
+     (number of times "cs" appears) / (total number of words in the e-mail).
+     Range 0 to 7.14; mean in spam 0.000 vs non-spam 0.072.
+
+42. word_freq_meeting
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "meeting", i.e. 100
+     x (number of times "meeting" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 14.28; mean in spam 0.002 vs non-spam 0.217.
+
+43. word_freq_original
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "original", i.e.
+     100 x (number of times "original" appears) / (total number of words in
+     the e-mail).
+     Range 0 to 3.57; mean in spam 0.008 vs non-spam 0.071.
+
+44. word_freq_project
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "project", i.e. 100
+     x (number of times "project" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 20; mean in spam 0.006 vs non-spam 0.127.
+
+45. word_freq_re
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "re", i.e. 100 x
+     (number of times "re" appears) / (total number of words in the e-mail).
+     Range 0 to 21.42; mean in spam 0.125 vs non-spam 0.416.
+
+46. word_freq_edu
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "edu", i.e. 100 x
+     (number of times "edu" appears) / (total number of words in the e-mail).
+     Range 0 to 22.05; mean in spam 0.015 vs non-spam 0.287.
+
+47. word_freq_table
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "table", i.e. 100 x
+     (number of times "table" appears) / (total number of words in the
+     e-mail).
+     Range 0 to 2.17; mean in spam 0.001 vs non-spam 0.008.
+
+48. word_freq_conference
+     Type: continuous (real) | Unit: % of words
+     Percentage of words in the e-mail that match the word "conference", i.e.
+     100 x (number of times "conference" appears) / (total number of words in
+     the e-mail).
+     Range 0 to 10; mean in spam 0.002 vs non-spam 0.051.
+
+49. char_freq_;
+     Type: continuous (real) | Unit: % of characters
+     Percentage of characters in the e-mail that are the semicolon ;, i.e. 100
+     x (number of occurrences of ";") / (total number of characters in the
+     e-mail).
+     Range 0 to 4.385; mean in spam 0.021 vs non-spam 0.050.
+
+50. char_freq_(
+     Type: continuous (real) | Unit: % of characters
+     Percentage of characters in the e-mail that are the opening parenthesis
+     (, i.e. 100 x (number of occurrences of "(") / (total number of
+     characters in the e-mail).
+     Range 0 to 9.752; mean in spam 0.109 vs non-spam 0.159.
+
+51. char_freq_[
+     Type: continuous (real) | Unit: % of characters
+     Percentage of characters in the e-mail that are the opening square
+     bracket [, i.e. 100 x (number of occurrences of "[") / (total number of
+     characters in the e-mail).
+     Range 0 to 4.081; mean in spam 0.008 vs non-spam 0.023.
+
+52. char_freq_!
+     Type: continuous (real) | Unit: % of characters
+     Percentage of characters in the e-mail that are the exclamation mark !,
+     i.e. 100 x (number of occurrences of "!") / (total number of characters
+     in the e-mail).
+     Range 0 to 32.478; mean in spam 0.514 vs non-spam 0.110.
+
+53. char_freq_$
+     Type: continuous (real) | Unit: % of characters
+     Percentage of characters in the e-mail that are the dollar sign $, i.e.
+     100 x (number of occurrences of "$") / (total number of characters in the
+     e-mail).
+     Range 0 to 6.003; mean in spam 0.174 vs non-spam 0.012.
+
+54. char_freq_#
+     Type: continuous (real) | Unit: % of characters
+     Percentage of characters in the e-mail that are the hash sign #, i.e. 100
+     x (number of occurrences of "#") / (total number of characters in the
+     e-mail).
+     Range 0 to 19.829; mean in spam 0.079 vs non-spam 0.022.
+
+55. capital_run_length_average
+     Type: continuous (real) | Unit: length (letters)
+     Average length of uninterrupted sequences of capital letters (e.g. "FREE"
+     has length 4). Spam often shouts in capitals, so this is a strong signal.
+     Range 1 to 1102.5; mean in spam 9.519 vs non-spam 2.377.
+
+56. capital_run_length_longest
+     Type: continuous (integer) | Unit: length (letters)
+     Length of the longest uninterrupted sequence of capital letters in the
+     e-mail.
+     Range 1 to 9989; mean in spam 104.393 vs non-spam 18.214.
+
+57. capital_run_length_total
+     Type: continuous (integer) | Unit: length (letters)
+     Total number of capital letters in the e-mail (sum of the lengths of all
+     uninterrupted capital-letter sequences).
+     Range 1 to 15841; mean in spam 470.619 vs non-spam 161.471.
+
+58. is_spam
+     Type: nominal (binary) | Unit: 0 / 1
+     TARGET / class label. Denotes whether the e-mail was considered spam (1)
+     or not (0), i.e. unsolicited commercial e-mail.
+     Range 0 to 1; mean in spam 1.000 vs non-spam 0.000.
+
+CLASS VALUES
+  1 = spam
+  0 = not spam
